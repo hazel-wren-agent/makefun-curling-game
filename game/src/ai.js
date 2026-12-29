@@ -54,10 +54,14 @@ export function planThrow(stones, team, rand) {
   };
 }
 
-// While its stone runs, the AI sweeps when the stone is slowing early and
-// still short of where it wanted it.
+// While its stone runs, the AI sweeps only when the stone is projected to die
+// short of its target: sweeping polishes the ice, so a stone carried the whole
+// way would blow through the house and out the back.
 export function aiWantsSweep(stone, plan) {
   if (!stone.moving || !plan) return false;
   const speed = Math.hypot(stone.vx, stone.vy);
-  return speed < 430 && stone.y > plan.targetY + 130;
+  const remaining = stone.y - plan.targetY;
+  if (remaining < 60) return false;
+  const stoppingDistance = (speed * speed) / (2 * PHYSICS.friction);
+  return stoppingDistance < remaining - 30;
 }
