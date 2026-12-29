@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Sheet Curling</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1622; height: 100%; }
+  body { display: flex; align-items: flex-start; justify-content: center;
+         font-family: "Segoe UI", system-ui, sans-serif; }
+  #wrap { padding: 10px 0 18px; text-align: center; }
+  canvas { background: #dceef7; border-radius: 10px;
+           box-shadow: 0 10px 40px rgba(0,0,0,.55); touch-action: none; }
+  #hint { color: #9fc3dd; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="sheet" width="920" height="1320"></canvas>
+  <div id="hint">Drag from the hack to aim &amp; set the weight, release to deliver.
+    Hold the mouse (or Space) while your stone runs to sweep. Q / E pick the curl.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
