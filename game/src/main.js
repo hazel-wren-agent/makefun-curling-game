@@ -288,6 +288,7 @@ function frame(now) {
     message: performance.now() < state.messageUntil ? state.message : '',
     phase: state.phase,
   }, mulberry32(1234));
+  window.__gameReady = true; // lets screenshot tooling wait for a real frame
   requestAnimationFrame(frame);
 }
 
